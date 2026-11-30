@@ -1,4 +1,4 @@
-require('dotenv').config();
+﻿require('dotenv').config();
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,13 +14,16 @@ app.get('/', (req, res) => {
     });
 });
 
-// === AREA PENDAFTARAN RUTE MODUL TIM ===
+// ROUTE MODUL BUKU
 const bukuRoutes = require('./routes/bukuRoutes');
-
 app.use('/api/buku', bukuRoutes);
 
+// ROUTE MODUL ANGGOTA
+const anggotaRoutes = require('./routes/anggotaRoutes');
+app.use('/api/anggota', anggotaRoutes);
 // (Rute modul buku dan anggota akan ditambahkan di bawah baris ini)
 
 app.listen(PORT, () => {
     console.log(`Server berjalan pada http://localhost:${PORT}`);
 });
+
